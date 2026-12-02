@@ -1,298 +1,128 @@
 
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%
+    String customer = (String) session.getAttribute("customer");
+%>
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RemoteTech Careers | Cloud & DevOps Jobs</title>
+<title>FreshFarm | Chicken & Turkey Market</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Arial, sans-serif;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
 }
-
 body {
-    background: #f3f6ff;
-    color: #202b45;
+    background:#fffaf2;
+    color:#333;
 }
-
 header {
-    background: linear-gradient(120deg, #101b50, #4326a8, #087ec4);
-    color: white;
-    padding: 25px 7%;
+    background:#176b3a;
+    color:white;
+    padding:20px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
 }
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
-    font-size: 27px;
-    font-weight: bold;
-}
-
-.logo span {
-    color: #42f5c5;
-}
-
+.logo {font-size:27px;font-weight:bold;}
 nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 20px;
-    font-weight: 500;
+    color:white;
+    text-decoration:none;
+    margin:10px;
+    font-weight:bold;
 }
-
 .hero {
-    text-align: center;
-    padding: 75px 15px 85px;
+    min-height:420px;
+    background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.1)),
+    url('https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=1600')
+    center/cover;
+    display:flex;
+    align-items:center;
+    padding:50px 8%;
+    color:white;
 }
-
-.hero h1 {
-    font-size: clamp(32px, 5vw, 52px);
-    margin-bottom: 18px;
+.hero h1 {font-size:48px;margin-bottom:20px;}
+.hero p {font-size:19px;margin-bottom:25px;}
+.btn {
+    background:#ff9f1c;
+    color:#222;
+    border:none;
+    padding:13px 25px;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:bold;
 }
-
-.hero h1 span {
-    color: #4fffc5;
+.section {padding:55px 7%;text-align:center;}
+.section h2 {font-size:32px;color:#176b3a;margin-bottom:12px;}
+.products {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:25px;
+    margin-top:30px;
 }
-
-.hero p {
-    font-size: 18px;
-    max-width: 750px;
-    margin: auto;
-    line-height: 1.7;
-    color: #e0eaff;
+.product {
+    background:white;
+    border-radius:13px;
+    overflow:hidden;
+    box-shadow:0 4px 15px #0002;
+    padding-bottom:20px;
 }
-
-.search-box {
-    margin: 30px auto 0;
-    max-width: 650px;
-    display: flex;
-    background: white;
-    border-radius: 40px;
-    padding: 7px;
+.product img {
+    width:100%;
+    height:200px;
+    object-fit:cover;
 }
-
-.search-box input {
-    flex: 1;
-    border: none;
-    outline: none;
-    padding: 14px 20px;
-    font-size: 15px;
-    min-width: 0;
+.product h3 {margin:15px;}
+.product p {color:#176b3a;font-weight:bold;margin:10px;}
+.product button {margin-top:10px;}
+.cart {
+    background:#e8f5e9;
+    padding:30px;
+    border-radius:12px;
+    margin-top:30px;
 }
-
-.search-box button {
-    background: #05bd91;
-    color: white;
-    border: none;
-    padding: 14px 27px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-weight: bold;
+input,select {
+    width:100%;
+    padding:12px;
+    margin:9px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
 }
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    padding: 35px 7%;
-    background: white;
-    text-align: center;
+.modal {
+    display:none;
+    position:fixed;
+    z-index:10;
+    inset:0;
+    background:#0009;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
 }
-
-.stat h2 {
-    color: #4326a8;
-    font-size: 32px;
+.modal-content {
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    width:100%;
+    max-width:420px;
+    max-height:90vh;
+    overflow:auto;
 }
-
-.stat p {
-    color: #68748d;
-    margin-top: 5px;
+.close {
+    float:right;
+    cursor:pointer;
+    color:red;
+    font-size:24px;
 }
-
-section.jobs {
-    padding: 55px 7%;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.section-title h2 {
-    font-size: 32px;
-    color: #17245a;
-    margin-bottom: 10px;
-}
-
-.section-title p {
-    color: #69748b;
-}
-
-.filters {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 35px;
-}
-
-.filters button {
-    border: none;
-    padding: 11px 20px;
-    background: white;
-    color: #342b77;
-    border-radius: 25px;
-    cursor: pointer;
-    font-weight: bold;
-    box-shadow: 0 3px 12px #dce2f2;
-}
-
-.filters button.active,
-.filters button:hover {
-    background: #4326a8;
-    color: white;
-}
-
-.job-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 22px;
-}
-
-.job-card {
-    background: white;
-    padding: 25px;
-    border-radius: 16px;
-    box-shadow: 0 5px 20px rgba(30,50,100,.07);
-    border-top: 5px solid #6651d9;
-    transition: .3s;
-}
-
-.job-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 25px rgba(30,50,100,.13);
-}
-
-.job-icon {
-    font-size: 35px;
-    margin-bottom: 15px;
-}
-
-.job-card h3 {
-    font-size: 20px;
-    margin-bottom: 10px;
-    color: #17245a;
-}
-
-.job-card p {
-    color: #66718a;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 15px;
-}
-
-.tag {
-    display: inline-block;
-    background: #e8f5ff;
-    color: #0878bd;
-    padding: 6px 11px;
-    border-radius: 20px;
-    font-size: 12px;
-    margin: 3px 3px 10px 0;
-}
-
-.salary {
-    color: #079c76;
-    font-weight: bold;
-    margin: 10px 0 17px;
-}
-
-.apply {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    background: linear-gradient(90deg, #4326a8, #087ec4);
-    color: white;
-    padding: 12px;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
-.apply:hover {
-    background: #05a982;
-}
-
-.no-results {
-    display: none;
-    text-align: center;
-    padding: 30px;
-    color: #66718a;
-}
-
-.banner {
-    margin: 30px 7% 60px;
-    background: linear-gradient(120deg, #101b50, #5927ba, #087ec4);
-    padding: 55px 20px;
-    text-align: center;
-    border-radius: 20px;
-    color: white;
-}
-
-.banner h2 {
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-.banner p {
-    line-height: 1.7;
-    margin-bottom: 22px;
-}
-
-.banner a {
-    display: inline-block;
-    background: #43efbf;
-    color: #12244d;
-    text-decoration: none;
-    padding: 13px 25px;
-    border-radius: 30px;
-    font-weight: bold;
-}
-
 footer {
-    background: #101735;
-    color: white;
-    text-align: center;
-    padding: 30px 15px;
-}
-
-footer p {
-    color: #bdc8df;
-    margin-top: 10px;
-}
-
-@media(max-width:650px) {
-    nav {
-        justify-content: center;
-    }
-    nav a {
-        margin: 5px;
-    }
-    .hero {
-        padding: 50px 10px;
-    }
-    .stats {
-        grid-template-columns: 1fr;
-    }
+    background:#124d2c;
+    color:white;
+    padding:35px;
+    text-align:center;
 }
 </style>
 </head>
@@ -300,242 +130,212 @@ footer p {
 <body>
 
 <header>
-<nav>
-    <div class="logo">🚀 Remote<span>Tech</span></div>
-    <div>
-        <a href="#">Home</a>
-        <a href="#jobs">Find Jobs</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-    </div>
-</nav>
-
-<div class="hero">
-    <h1>Build Your Future in <span>Cloud & DevOps</span></h1>
-    <p>
-        Discover exciting remote career opportunities in Cloud Computing,
-        DevOps Engineering, AWS, Azure, Cybersecurity, Artificial Intelligence
-        and Software Development. Work from anywhere in the world!
-    </p>
-
-    <div class="search-box">
-        <input type="text" id="searchInput"
-        placeholder="Search jobs, skills or technologies...">
-        <button onclick="filterJobs()">Search Jobs</button>
-    </div>
-</div>
+    <div class="logo">🐔 FreshFarm Poultry</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#cart">My Cart</a>
+        <a href="javascript:void(0)" onclick="openModal('login')">
+        <%= customer == null ? "Login" : "Welcome, " + customer %></a>
+    </nav>
 </header>
 
-<div class="stats">
-    <div class="stat">
-        <h2>500+</h2>
-        <p>Career Opportunities</p>
+<section class="hero" id="home">
+    <div>
+        <h1>Fresh Chicken & Turkey<br>Delivered to Your Door!</h1>
+        <p>Quality poultry, affordable prices, fresh and healthy products.</p>
+        <a href="#products"><button class="btn">Shop Now</button></a>
     </div>
-    <div class="stat">
-        <h2>100%</h2>
-        <p>Remote-Friendly Focus</p>
-    </div>
-    <div class="stat">
-        <h2>Worldwide</h2>
-        <p>Global Career Focus</p>
-    </div>
-</div>
-
-<section class="jobs" id="jobs">
-
-<div class="section-title">
-    <h2>Explore Remote Career Opportunities</h2>
-    <p>Find your next opportunity in the technology industry.</p>
-</div>
-
-<div class="filters">
-    <button class="active" onclick="setCategory('all',this)">All Jobs</button>
-    <button onclick="setCategory('cloud',this)">Cloud Computing</button>
-    <button onclick="setCategory('devops',this)">DevOps</button>
-    <button onclick="setCategory('security',this)">Cybersecurity</button>
-    <button onclick="setCategory('ai',this)">AI & ML</button>
-    <button onclick="setCategory('software',this)">Software</button>
-</div>
-
-<div class="job-grid" id="jobGrid">
-
-<div class="job-card" data-category="cloud">
-    <div class="job-icon">☁️</div>
-    <h3>AWS Cloud Engineer</h3>
-    <p>Design, deploy and maintain scalable cloud infrastructure using AWS services.</p>
-    <span class="tag">AWS</span><span class="tag">EC2</span><span class="tag">S3</span>
-    <div class="salary">$70k - $130k / year</div>
-    <a class="apply" href="https://www.linkedin.com/jobs/search/?keywords=Remote%20AWS%20Cloud%20Engineer" target="_blank">Apply for Jobs →</a>
-</div>
-
-<div class="job-card" data-category="cloud">
-    <div class="job-icon">🔷</div>
-    <h3>Azure Cloud Architect</h3>
-    <p>Build secure enterprise cloud solutions, Azure networks and infrastructure architectures.</p>
-    <span class="tag">Azure</span><span class="tag">Networking</span><span class="tag">Terraform</span>
-    <div class="salary">$90k - $150k / year</div>
-    <a class="apply" href="https://www.linkedin.com/jobs/search/?keywords=Remote%20Azure%20Cloud%20Architect" target="_blank">Apply for Jobs →</a>
-</div>
-
-<div class="job-card" data-category="devops">
-    <div class="job-icon">⚙️</div>
-    <h3>DevOps Engineer</h3>
-    <p>Automate software delivery pipelines, manage infrastructure and improve deployment processes.</p>
-    <span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">CI/CD</span>
-    <div class="salary">$80k - $145k / year</div>
-    <a class="apply" href="https://www.linkedin.com/jobs/search/?keywords=Remote%20DevOps%20Engineer" target="_blank">Apply for Jobs →</a>
-</div>
-
-<div class="job-card" data-category="devops">
-    <div class="job-icon">☸️</div>
-    <h3>Kubernetes Engineer</h3>
-    <p>Manage container orchestration, clusters, microservices and cloud-native workloads.</p>
-    <span class="tag">Kubernetes</span><span class="tag">Helm</span><span class="tag">Docker</span>
-    <div class="salary">$90k - $150k / year</div>
-    <a class="apply" href="https://www.linkedin.com/jobs/search/?keywords=Remote%20Kubernetes%20Engineer" target="_blank">Apply for Jobs →</a>
-</div>
-
-<div class="job-card" data-category="devops">
-    <div class="job-icon">🏗️</div>
-    <h3>Terraform Engineer</h3>
-    <p>Build infrastructure as code and automate AWS and Azure environments.</p>
-    <span class="tag">Terraform</span><span class="tag">IaC</span><span class="tag">AWS</span>
-    <div class="salary">$75k - $135k / year</div>
-    <a class="apply" href="https://www.linkedin.com/jobs/search/?keywords=Remote%20Terraform%20Engineer" target="_blank">Apply for Jobs →</a>
-</div>
-
-<div class="job-card" data-category="security">
-    <div class="job-icon">🔐</div>
-    <h3>Cloud Security Engineer</h3>
-    <p>Protect cloud infrastructure, configure security policies and investigate threats.</p>
-    <span class="tag">IAM</span><span class="tag">SIEM</span><span class="tag">Defender</span>
-    <div class="salary">$85k - $145k / year</div>
-    <a class="apply" href="https://www.linkedin.com/jobs/search/?keywords=Remote%20Cloud%20Security%20Engineer" target="_blank">Apply for Jobs →</a>
-</div>
-
-<div class="job-card" data-category="security">
-    <div class="job-icon">🛡️</div>
-    <h3>Cybersecurity Analyst</h3>
-    <p>Monitor security incidents, analyze vulnerabilities and protect organizational systems.</p>
-    <span class="tag">SOC</span><span class="tag">SIEM</span><span class="tag">Incident Response</span>
-    <div class="salary">$60k - $110k / year</div>
-    <a class="apply" href="https://www.linkedin.com/jobs/search/?keywords=Remote%20Cybersecurity%20Analyst" target="_blank">Apply for Jobs →</a>
-</div>
-
-<div class="job-card" data-category="ai">
-    <div class="job-icon">🤖</div>
-    <h3>AI / Machine Learning Engineer</h3>
-    <p>Develop intelligent applications, machine learning models and AI-powered solutions.</p>
-    <span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">AI</span>
-    <div class="salary">$95k - $170k / year</div>
-    <a class="apply" href="https://www.linkedin.com/jobs/search/?keywords=Remote%20Machine%20Learning%20Engineer" target="_blank">Apply for Jobs →</a>
-</div>
-
-<div class="job-card" data-category="software">
-    <div class="job-icon">💻</div>
-    <h3>Software Developer</h3>
-    <p>Design and build modern web applications, APIs and enterprise software solutions.</p>
-    <span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span>
-    <div class="salary">$70k - $130k / year</div>
-    <a class="apply" href="https://www.linkedin.com/jobs/search/?keywords=Remote%20Software%20Developer" target="_blank">Apply for Jobs →</a>
-</div>
-
-<div class="job-card" data-category="devops">
-    <div class="job-icon">🔄</div>
-    <h3>CI/CD Pipeline Engineer</h3>
-    <p>Develop automated build, testing and deployment workflows for modern applications.</p>
-    <span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">Maven</span>
-    <div class="salary">$75k - $130k / year</div>
-    <a class="apply" href="https://www.linkedin.com/jobs/search/?keywords=Remote%20CI%20CD%20Engineer" target="_blank">Apply for Jobs →</a>
-</div>
-
-<div class="job-card" data-category="cloud">
-    <div class="job-icon">🐧</div>
-    <h3>Linux Cloud Administrator</h3>
-    <p>Manage Linux servers, troubleshoot infrastructure and maintain cloud workloads.</p>
-    <span class="tag">Linux</span><span class="tag">Bash</span><span class="tag">AWS</span>
-    <div class="salary">$60k - $105k / year</div>
-    <a class="apply" href="https://www.linkedin.com/jobs/search/?keywords=Remote%20Linux%20Administrator" target="_blank">Apply for Jobs →</a>
-</div>
-
-<div class="job-card" data-category="devops">
-    <div class="job-icon">📊</div>
-    <h3>Site Reliability Engineer</h3>
-    <p>Improve application reliability, monitoring, scalability and production performance.</p>
-    <span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">K8s</span>
-    <div class="salary">$95k - $155k / year</div>
-    <a class="apply" href="https://www.linkedin.com/jobs/search/?keywords=Remote%20Site%20Reliability%20Engineer" target="_blank">Apply for Jobs →</a>
-</div>
-
-</div>
-
-<div class="no-results" id="noResults">
-    <h3>No matching jobs found.</h3>
-    <p>Try another job title or technology.</p>
-</div>
 </section>
 
-<div class="banner" id="about">
-    <h2>Your Skills Can Take You Anywhere! 🌍</h2>
-    <p>
-        Build your technical skills, develop real-world projects,
-        create an outstanding portfolio and connect with global employers.
-        Your next remote technology career starts here.
-    </p>
-    <a href="https://www.linkedin.com/jobs/search/?f_WT=2" target="_blank">
-        Explore Remote Jobs
-    </a>
+<section class="section" id="products">
+    <h2>Our Poultry Products</h2>
+    <p>Choose from our premium selection of chicken and turkey.</p>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=600">
+            <h3>Fresh Whole Chicken</h3>
+            <p>₦12,000 / bird</p>
+            <button class="btn" onclick="addCart('Whole Chicken',12000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=600">
+            <h3>Fresh Chicken Wings</h3>
+            <p>₦8,000 / pack</p>
+            <button class="btn" onclick="addCart('Chicken Wings',8000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=600">
+            <h3>Premium Turkey</h3>
+            <p>₦25,000 / portion</p>
+            <button class="btn" onclick="addCart('Premium Turkey',25000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=600">
+            <h3>Turkey Wings</h3>
+            <p>₦15,000 / pack</p>
+            <button class="btn" onclick="addCart('Turkey Wings',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?w=600">
+            <h3>Chicken Drumsticks</h3>
+            <p>₦9,000 / pack</p>
+            <button class="btn" onclick="addCart('Chicken Drumsticks',9000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=600">
+            <h3>Smoked Turkey</h3>
+            <p>₦30,000 / pack</p>
+            <button class="btn" onclick="addCart('Smoked Turkey',30000)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="cart">
+    <h2>🛒 Your Shopping Cart</h2>
+    <div class="cart">
+        <div id="cartItems">Your cart is empty.</div>
+        <h3 id="total">Total: ₦0</h3>
+        <br>
+        <button class="btn" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+</section>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="login">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('login')">×</span>
+        <h2>Customer Login</h2>
+        <form method="post" action="login.jsp">
+            <input name="email" type="email" placeholder="Email Address" required>
+            <input name="password" type="password" placeholder="Password" required>
+            <button class="btn" type="submit">Login</button>
+        </form>
+        <p>New customer?
+        <a href="javascript:void(0)" onclick="switchModal()">Register here</a></p>
+    </div>
 </div>
 
-<footer id="contact">
-    <h2>🚀 RemoteTech Careers</h2>
-    <p>Powered by Cloud, DevOps, Innovation and Technology.</p>
-    <p>© 2026 RemoteTech Careers. All Rights Reserved.</p>
-    <p>Connecting Global Talent with Remote Opportunities.</p>
+<!-- REGISTRATION MODAL -->
+<div class="modal" id="register">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('register')">×</span>
+        <h2>Create Account</h2>
+        <form method="post" action="register.jsp">
+            <input name="fullname" placeholder="Full Name" required>
+            <input name="email" type="email" placeholder="Email Address" required>
+            <input name="phone" placeholder="Phone Number" required>
+            <input name="password" type="password" placeholder="Create Password" required>
+            <button class="btn" type="submit">Register</button>
+        </form>
+    </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="payment">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('payment')">×</span>
+        <h2>Checkout & Payment</h2>
+        <form method="post" action="checkout.jsp" onsubmit="return prepareCheckout()">
+            <input name="fullname" placeholder="Customer Full Name" required>
+            <input name="email" type="email" placeholder="Email Address" required>
+            <input name="phone" placeholder="Phone Number" required>
+            <input name="address" placeholder="Delivery Address" required>
+            <select name="paymentMethod" required>
+                <option value="">Select Payment Method</option>
+                <option value="Paystack">Paystack - Card/Bank/USSD</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+            </select>
+            <input type="hidden" name="cartData" id="cartData">
+            <input type="hidden" name="total" id="checkoutTotal">
+            <button class="btn" type="submit">Continue to Payment</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <h2>🐔 FreshFarm Poultry Market</h2>
+    <p>Freshness You Can Trust!</p>
+    <p>Chicken | Turkey | Quality | Affordable Prices</p>
+    <p>Contact: +234 800 000 0000</p>
+    <p>© 2026 FreshFarm Poultry. All Rights Reserved.</p>
 </footer>
 
 <script>
-let selectedCategory = "all";
+let cart = [];
 
-function filterJobs() {
-    const search = document.getElementById("searchInput")
-        .value.toLowerCase();
-
-    const cards = document.querySelectorAll(".job-card");
-    let visible = 0;
-
-    cards.forEach(card => {
-        const matchesSearch = card.innerText.toLowerCase().includes(search);
-        const matchesCategory =
-            selectedCategory === "all" ||
-            card.dataset.category === selectedCategory;
-
-        if (matchesSearch && matchesCategory) {
-            card.style.display = "block";
-            visible++;
-        } else {
-            card.style.display = "none";
-        }
-    });
-
-    document.getElementById("noResults").style.display =
-        visible === 0 ? "block" : "none";
+function addCart(name,price) {
+    let item = cart.find(p => p.name === name);
+    if(item) item.qty++;
+    else cart.push({name:name,price:price,qty:1});
+    displayCart();
 }
 
-function setCategory(category, button) {
-    selectedCategory = category;
+function displayCart() {
+    let html = "";
+    let total = 0;
 
-    document.querySelectorAll(".filters button").forEach(btn => {
-        btn.classList.remove("active");
+    cart.forEach((item,index) => {
+        let subtotal = item.price * item.qty;
+        total += subtotal;
+        html += `<p>
+        ${item.name} - ₦${item.price.toLocaleString()}
+        <button onclick="changeQty(${index},-1)">-</button>
+        ${item.qty}
+        <button onclick="changeQty(${index},1)">+</button>
+        = ₦${subtotal.toLocaleString()}
+        </p>`;
     });
 
-    button.classList.add("active");
-    filterJobs();
+    document.getElementById("cartItems").innerHTML =
+        html || "Your cart is empty.";
+
+    document.getElementById("total").innerHTML =
+        "Total: ₦" + total.toLocaleString();
 }
 
-document.getElementById("searchInput").addEventListener(
-    "input", filterJobs
-);
+function changeQty(index,amount) {
+    cart[index].qty += amount;
+    if(cart[index].qty <= 0) cart.splice(index,1);
+    displayCart();
+}
+
+function openModal(id) {
+    document.getElementById(id).style.display = "flex";
+}
+
+function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+function switchModal() {
+    closeModal('login');
+    openModal('register');
+}
+
+function checkout() {
+    if(cart.length === 0) {
+        alert("Please add products to your cart first.");
+        return;
+    }
+    openModal('payment');
+}
+
+function prepareCheckout() {
+    document.getElementById("cartData").value = JSON.stringify(cart);
+    let total = cart.reduce((sum,p) => sum + p.price*p.qty,0);
+    document.getElementById("checkoutTotal").value = total;
+    return true;
+}
 </script>
 
 </body>
